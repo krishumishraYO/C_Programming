@@ -1,0 +1,66 @@
+#include<stdio.h>
+#include<string.h>
+int main()
+{
+    char word[15] = "schizophrenia";
+    char guess;
+    char guessed[15]="_____________";
+    int i,found,attempt=0;
+    int n=strlen(word);
+    printf("Welcome to the Hangman Game\n");
+    printf("Please Enter one character at a time\n");
+    printf("You have %d attempts to guess the word\n",n+4);
+    printf("The word has %d letters\n",n);
+    printf("If you fail to guess the word, krishu will be hanged\n");
+    do
+    {
+        printf("You have %d attempts left\n",(n+4)-attempt);
+        found=0;
+        printf("Write your guess: ");       // one problem is there if user enters multiple characetr at once
+        scanf(" %c", &guess);
+        for(i=0;i<n;i++)
+        {
+            if (word[i]==guess)
+            {
+           //     printf("correct guess");
+                guessed[i]=word[i];
+                printf("%c", guessed[i] );
+                found=1;
+          //      guessed[i]=word[i];
+         //       guessed=strcmp(guessed,word); 
+            }
+            else
+            {
+                if (guessed[i]!='_')
+                {
+                    printf("%c", guessed[i]);
+                }
+                else
+                {
+                    printf("_");
+                }
+            }   
+        }
+        attempt++;
+        printf("\n");
+            if(!found){
+                printf("Wrong guess");
+                printf("\n");  
+            }
+    }while((attempt<(n+4)) && (strcmp(guessed,word)!=0));
+    if(strcmp(guessed,word)==0)
+    {
+        printf("You guessed the word correctly\n");
+        printf("Damn!!! You saved krishu from being hanged\n");
+    }
+    else
+    {
+        printf("You failed to guess the word\n");
+        printf("Krishu is hanged\n");
+        printf("AND REMEMBER, BECAUSE OF YOU");
+    }
+    printf("\nPress Enter to exit...");
+    getchar();
+    getchar();
+    return 0;
+}
