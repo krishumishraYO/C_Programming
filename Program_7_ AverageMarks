@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int CheckPass (float p, float m, float c){
+    if (p >= 40.0 && m >= 40.0 && c>= 40.0){
+    return 1;
+    }else{
+    return 0;
+    }
+}
+
+int main()
+{
+    float sub1, sub2, sub3, avg;
+    printf("Enter the marks for 3 subjects: ");
+    if (scanf("%f %f %f", &sub1, &sub2, &sub3) != 3){
+    printf("Invalid Input, Please enter numerical values for marks");
+    return 1;
+    }
+    else{
+    avg = (sub1 + sub2 + sub3)/3.0;
+    printf("\nAverage Marks = %.2f \n", avg);
+    }
+    if (CheckPass(sub1, sub2, sub3)){
+    printf("Result: PASSED");
+    }else{
+    printf("Result: FAIL");
+    }
+    return 0;
+}
